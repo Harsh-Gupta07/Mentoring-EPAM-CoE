@@ -1,0 +1,23 @@
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n = nums.length;
+        k = k % n;
+        if (k == 0) return;
+
+        int[] res = new int[n];
+        int f = n - k;
+        int idx = 0;
+
+        for (int i = f; i < n; i++) {
+            res[idx++] = nums[i];
+        }
+
+        for (int i = 0; i < f; i++) {
+            res[idx++] = nums[i];
+        }
+
+        for (int i = 0; i < n; i++) {
+            nums[i] = res[i];
+        }
+    }
+}
