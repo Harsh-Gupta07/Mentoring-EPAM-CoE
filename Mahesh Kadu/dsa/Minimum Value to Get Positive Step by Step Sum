@@ -1,0 +1,13 @@
+class Solution {
+    public int minStartValue(int[] nums) {
+        int currSum = 0;
+        int minSum = 0;
+
+        for (int num : nums) {
+            currSum += num;
+            minSum = Math.min(minSum, currSum);
+        }
+
+        return 1 - minSum;
+    }
+}
