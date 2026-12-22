@@ -1,0 +1,25 @@
+class Solution {
+    public int[] getAverages(int[] nums, int k) {
+    int [] res = new int [nums.length];
+    int n = 2*k+1;
+    for (int i = 0; i<res.length; i++){
+        res[i] = -1;
+    }
+    if(n>nums.length){
+        return res;
+    }
+
+    long sum = 0;
+    long avg = 0;
+    for(int i = 0; i<n; i++){
+        sum = sum + nums[i];
+        avg = sum/n;
+    }
+    res[k] = (int) (sum / n);
+    for (int i = n; i < nums.length; i++) {
+            sum = sum + nums[i] - nums[i - n];
+            res[i - k] = (int) (sum / n);
+        }
+    return res;
+    }
+}
